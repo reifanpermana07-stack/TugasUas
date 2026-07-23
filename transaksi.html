@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaksi Pemesanan - Juragan Sapi Mantap</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        :root { --primary-color: #2E8B57; --primary-dark: #1e5c39; --accent-color: #d9534f; --bg-light: #f4f7f4; --card-bg: #ffffff; --text-color: #333333; --text-muted: #666666; --border-color: #e0e0e0; --shadow: 0 8px 20px rgba(0,0,0,0.06); }
+        body { background-color: var(--bg-light); color: var(--text-color); line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        header { background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('gambarsapi.jpg'); background-size: cover; background-position: center; color: white; text-align: center; padding: 50px 20px 20px; }
+        header h1 { font-size: 2.8rem; letter-spacing: 2px; margin-bottom: 15px; font-weight: 700; text-transform: uppercase; }
+        .ticker-container { background-color: rgba(0,0,0,0.85); overflow: hidden; white-space: nowrap; padding: 8px 0; border-radius: 4px; margin-top: 20px; }
+        .ticker-text { display: inline-block; padding-left: 100%; animation: marquee 15s linear infinite; color: #ffeb3b; font-weight: 500; font-size: 0.95rem; }
+        @keyframes marquee { 0% { transform: translate(0, 0); } 100% { transform: translate(-100%, 0); } }
+        nav { background-color: var(--primary-color); box-shadow: 0 4px 6px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        nav ul { display: flex; justify-content: center; list-style: none; flex-wrap: wrap; }
+        nav ul li a { display: block; padding: 15px 20px; color: white; font-weight: 500; transition: background 0.3s ease; }
+        nav ul li a:hover, nav ul li a.active { background-color: var(--primary-dark); }
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: 260px 1fr 220px; gap: 25px; }
+        @media (max-width: 992px) { .container { grid-template-columns: 1fr; } }
+        .card { background-color: var(--card-bg); border-radius: 12px; padding: 20px; box-shadow: var(--shadow); border: 1px solid var(--border-color); }
+        .sidebar-left h3, .sidebar-right h3 { color: var(--primary-color); margin-bottom: 15px; padding-bottom: 8px; border-bottom: 2px solid var(--primary-color); font-size: 1.1rem; }
+        .guide-box p { font-size: 0.88rem; margin-bottom: 10px; padding-left: 10px; border-left: 3px solid var(--primary-color); }
+        .main-title { color: var(--primary-color); font-size: 1.5rem; margin-bottom: 15px; border-bottom: 2px solid var(--primary-color); padding-bottom: 8px; }
+        
+        .form-grid { display: flex; flex-direction: column; gap: 15px; }
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-group label { font-weight: 600; font-size: 0.92rem; }
+        .form-group input, .form-group select, .form-group textarea { padding: 10px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.95rem; width: 100%; outline: none; background-color: #fff; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--primary-color); }
+        
+        .payment-info-box { display: none; background: #eaf5ee; border: 1px solid var(--primary-color); padding: 15px; border-radius: 8px; margin-top: 10px; }
+        .qris-img { width: 160px; height: 160px; object-fit: contain; border: 2px solid var(--primary-color); border-radius: 8px; background: white; padding: 5px; }
+
+        .btn-container { display: flex; gap: 10px; margin-top: 15px; }
+        .btn-submit { flex: 2; background-color: var(--primary-color); color: white; border: none; padding: 12px; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.3s; }
+        .btn-submit:hover { background-color: var(--primary-dark); }
+        .btn-reset { flex: 1; background-color: #888; color: white; border: none; padding: 12px; border-radius: 8px; font-weight: 600; cursor: pointer; }
+
+        .promo-card { text-align: center; }
+        .promo-card img { width: 100%; max-height: 280px; object-fit: cover; border-radius: 8px; margin-top: 10px; }
+        footer { background-color: #1a1a1a; color: white; text-align: center; padding: 20px; margin-top: 40px; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>NUTRIFARM</h1>
+        <div class="ticker-container">
+            <div class="ticker-text">Detail Lengkap Spesifikasi Sapi Unggulan Kami! Dapatkan Garansi Bebas PMK & Gratis Pengiriman Wilayah Tertentu!</div>
+        </div>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">Katalog Produk</a></li>
+            <li><a href="detail-limosin.html">Detail Produk</a></li>
+            <li><a href="transaksi.html" class="active">Transaksi / Reservasi</a></li>
+            <li><a href="kontak.html">Kontak Kami</a></li>
+            <li><a href="tentang.html">Tentang Perusahaan</a></li>
+        </ul>
+    </nav>
+    <div class="container">
+        <aside class="card sidebar-left guide-box">
+            <h3>Petunjuk Transaksi</h3>
+            <p>1. Isi data identitas diri secara lengkap.</p>
+            <p>2. Pilih jenis sapi dan tentukan jumlah pesanan.</p>
+            <p>3. Pilih metode pembayaran dari opsi menu.</p>
+            <p>4. Lampirkan bukti pembayaran jika menggunakan Transfer/QRIS.</p>
+            <p>5. Klik submit form untuk mencetak Invoice Resmi.</p>
+        </aside>
+
+        <main class="card">
+            <h2 class="main-title">Formulir Pemesanan & Reservasi Sapi</h2>
+            
+            <form action="invoice.html" method="get" onsubmit="return setProdukName()">
+                <input type="hidden" id="produk_name" name="produk_name" value="">
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>Nama Lengkap Pembeli *</label>
+                        <input type="text" id="nama" name="nama" placeholder="Contoh: Reifan Permana" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nomor WhatsApp / HP *</label>
+                        <input type="tel" id="nohp" name="nohp" placeholder="Contoh: 085861977541" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Alamat Pengiriman Sapi *</label>
+                        <textarea id="alamat" name="alamat" rows="3" placeholder="Masukkan alamat pengiriman lengkap..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Pilih Jenis Sapi *</label>
+                        <select id="jenis_sapi" name="harga" required>
+                            <option value="" disabled selected>-- Pilih Jenis Sapi --</option>
+                            <optgroup label="Sapi Dewasa">
+                                <option value="25000000" data-name="Sapi Limosin (500 kg)">Sapi Limosin (500 kg) - Rp 25.000.000</option>
+                                <option value="30000000" data-name="Sapi Simmental (600 kg)">Sapi Simmental (600 kg) - Rp 30.000.000</option>
+                                <option value="22000000" data-name="Sapi Brahman (450 kg)">Sapi Brahman (450 kg) - Rp 22.000.000</option>
+                                <option value="16000000" data-name="Sapi Bali (300 kg)">Sapi Bali (300 kg) - Rp 16.000.000</option>
+                                <option value="19500000" data-name="Sapi PO (400 kg)">Sapi Peranakan Ongole / PO (400 kg) - Rp 19.500.000</option>
+                                <option value="18000000" data-name="Sapi Madura (350 kg)">Sapi Madura (350 kg) - Rp 18.000.000</option>
+                                <option value="45000000" data-name="Sapi Wagyu Lokal (700 kg)">Sapi Wagyu Lokal (700 kg) - Rp 45.000.000</option>
+                            </optgroup>
+                            <optgroup label="Sapi Anakan (Pedet)">
+                                <option value="12000000" data-name="Anakan (Pedet) Limosin">Anakan (Pedet) Limosin - Rp 12.000.000</option>
+                                <option value="13000000" data-name="Anakan (Pedet) Simmental">Anakan (Pedet) Simmental - Rp 13.000.000</option>
+                            </optgroup>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Jumlah Pesanan (Ekor) *</label>
+                        <input type="number" id="qty" name="qty" min="1" value="1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Metode Pembayaran *</label>
+                        <select id="pembayaran" name="pembayaran" onchange="togglePaymentInfo()" required>
+                            <option value="bank" selected>Transfer Bank (BCA, Mandiri, BRI, BNI)</option>
+                            <option value="qris">QRIS All Payment (GoPay, OVO, Dana, ShopeePay)</option>
+                            <option value="cod">Cash on Delivery (Bayar di Tempat)</option>
+                            <option value="dp">DP 30% (Sisa Pembayaran Saat Sapi Dikirim)</option>
+                        </select>
+                    </div>
+
+                    <!-- Box Rincian Rekening Bank -->
+                    <div id="bankInfo" class="payment-info-box" style="display: block;">
+                        <p><b>Rincian Rekening Transfer Bank:</b></p>
+                        <ul style="font-size: 0.88rem; padding-left: 20px; margin-top: 5px;">
+                            <li><b>BCA:</b> 123-456-7890 a.n. PT Nutrifarm Mantap</li>
+                            <li><b>Mandiri:</b> 131-000-9876-543 a.n. PT Nutrifarm Mantap</li>
+                            <li><b>BRI:</b> 0021-0100-8888-301 a.n. PT Nutrifarm Mantap</li>
+                            <li><b>BNI:</b> 088-999-1112 a.n. PT Nutrifarm Mantap</li>
+                        </ul>
+                    </div>
+
+                    <!-- Box Rincian Kode QRIS -->
+                    <div id="qrisInfo" class="payment-info-box">
+                        <p><b>Pindai Kode QRIS untuk Membayar:</b></p>
+                        <div style="text-align: center; margin-top: 10px;">
+                            <img src="https://api.qrserver.com/v1/create-qr-code/?size=160x160&data=NUTRIFARM_PAYMENT_QRIS" alt="QRIS Nutrifarm" class="qris-img">
+                            <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 5px;">Mendukung BCA Mobile, GoPay, OVO, Dana, ShopeePay, LinkAja</p>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Upload Bukti Pembayaran (Opsional / PDF / JPG / PNG)</label>
+                        <input type="file" id="bukti" name="bukti" accept="image/*,.pdf">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Tanggal Pengiriman *</label>
+                        <input type="date" id="tgl_kirim" name="tgl_kirim" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Layanan Tambahan Kesehatan</label>
+                        <select id="periksa" name="periksa">
+                            <option value="sehat">Termasuk Surat Keterangan Kesehatan (SKKH) Bebas PMK</option>
+                            <option value="tanpa_skkh">Tanpa Surat Keterangan Kesehatan (SKKH)</option>
+                        </select>
+                    </div>
+
+                    <div class="btn-container">
+                        <button type="submit" class="btn-submit">Proses Pemesanan & Buka Invoice</button>
+                        <button type="reset" class="btn-reset">Reset</button>
+                    </div>
+                </div>
+            </form>
+        </main>
+
+        <aside class="card sidebar-right promo-card">
+            <h3>Promo Bulan Ini!</h3>
+            <a href="kontak.html"><img src="promo.jpg" alt="Promo" onerror="this.src='https://via.placeholder.com/200x300?text=Promo+Spesial'"></a>
+        </aside>
+    </div>
+
+    <footer><p>&copy; 2026 Nutrifarm - Ujian Akhir Semester KATI</p></footer>
+
+    <script>
+        function togglePaymentInfo() {
+            const metodeVal = document.getElementById('pembayaran').value;
+            const bankBox = document.getElementById('bankInfo');
+            const qrisBox = document.getElementById('qrisInfo');
+
+            bankBox.style.display = (metodeVal === 'bank' || metodeVal === 'dp') ? 'block' : 'none';
+            qrisBox.style.display = (metodeVal === 'qris') ? 'block' : 'none';
+        }
+
+        function setProdukName() {
+            const selectSapi = document.getElementById('jenis_sapi');
+            if(!selectSapi.value) {
+                alert("Silakan pilih jenis sapi terlebih dahulu.");
+                return false;
+            }
+            const selectedOption = selectSapi.options[selectSapi.selectedIndex];
+            document.getElementById('produk_name').value = selectedOption.getAttribute('data-name');
+            return true;
+        }
+    </script>
+</body>
+</html>

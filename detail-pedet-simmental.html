@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Pedet Simmental - Juragan Sapi Mantap</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        :root { --primary-color: #2E8B57; --primary-dark: #1e5c39; --accent-color: #d9534f; --bg-light: #f4f7f4; --card-bg: #ffffff; --text-color: #333333; --text-muted: #666666; --border-color: #e0e0e0; --shadow: 0 8px 20px rgba(0,0,0,0.06); }
+        body { background-color: var(--bg-light); color: var(--text-color); line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        header { background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('gambarsapi.jpg'); background-size: cover; background-position: center; color: white; text-align: center; padding: 50px 20px 20px; }
+        header h1 { font-size: 2.8rem; letter-spacing: 2px; margin-bottom: 15px; font-weight: 700; text-transform: uppercase; }
+        .ticker-container { background-color: rgba(0,0,0,0.85); overflow: hidden; white-space: nowrap; padding: 8px 0; border-radius: 4px; margin-top: 20px; }
+        .ticker-text { display: inline-block; padding-left: 100%; animation: marquee 15s linear infinite; color: #ffeb3b; font-weight: 500; font-size: 0.95rem; }
+        @keyframes marquee { 0% { transform: translate(0, 0); } 100% { transform: translate(-100%, 0); } }
+        nav { background-color: var(--primary-color); box-shadow: 0 4px 6px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        nav ul { display: flex; justify-content: center; list-style: none; flex-wrap: wrap; }
+        nav ul li a { display: block; padding: 15px 20px; color: white; font-weight: 500; transition: background 0.3s ease; }
+        nav ul li a:hover, nav ul li a.active { background-color: var(--primary-dark); }
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: 240px 1fr 220px; gap: 25px; }
+        @media (max-width: 992px) { .container { grid-template-columns: 1fr; } }
+        .card { background-color: var(--card-bg); border-radius: 12px; padding: 20px; box-shadow: var(--shadow); border: 1px solid var(--border-color); }
+        .sidebar-left h3, .sidebar-right h3 { color: var(--primary-color); margin-bottom: 15px; padding-bottom: 8px; border-bottom: 2px solid var(--primary-color); font-size: 1.1rem; }
+        .category-list { list-style: none; }
+        .category-list li { border-bottom: 1px dashed var(--border-color); }
+        .category-list li a { display: block; padding: 10px 12px; color: var(--text-color); border-radius: 6px; font-size: 0.92rem; transition: all 0.2s ease; }
+        .category-list li a:hover { background-color: #eaf5ee; color: var(--primary-color); padding-left: 18px; }
+        .category-list li a.active { background-color: var(--primary-color); color: white; font-weight: 600; }
+        .product-card { display: grid; grid-template-columns: 300px 1fr; gap: 25px; }
+        @media (max-width: 768px) { .product-card { grid-template-columns: 1fr; } }
+        .product-image img { width: 100%; height: 300px; object-fit: cover; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .product-info h2 { color: var(--primary-color); font-size: 1.5rem; margin-bottom: 8px; }
+        .price-tag { font-size: 1.6rem; color: var(--accent-color); font-weight: 700; margin-bottom: 15px; }
+        .product-info p { font-size: 0.95rem; color: var(--text-muted); margin-bottom: 15px; }
+        .spec-list { list-style: none; margin-bottom: 20px; background: #f9f9f9; padding: 12px 15px; border-radius: 8px; }
+        .spec-list li { font-size: 0.9rem; margin-bottom: 6px; display: flex; justify-content: space-between; }
+        .spec-list li span.label { font-weight: 600; color: var(--text-color); }
+        .order-form { border-top: 1px solid var(--border-color); padding-top: 15px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 5px; }
+        .form-group input[type="number"] { width: 100px; padding: 8px 12px; border: 1px solid var(--border-color); border-radius: 6px; font-size: 1rem; outline: none; }
+        .radio-group { display: flex; flex-direction: column; gap: 8px; margin-top: 5px; }
+        .radio-option { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; cursor: pointer; }
+        .total-price-box { background-color: #eaf5ee; padding: 10px 15px; border-radius: 6px; margin-bottom: 15px; font-weight: 600; color: var(--primary-dark); }
+        .btn-submit { width: 100%; background-color: var(--primary-color); color: white; border: none; padding: 12px; border-radius: 8px; font-size: 1rem; font-weight: 600; cursor: pointer; transition: background 0.3s ease; }
+        .btn-submit:hover { background-color: var(--primary-dark); }
+        .promo-card { text-align: center; }
+        .promo-card img { width: 100%; max-height: 280px; object-fit: cover; border-radius: 8px; margin-top: 10px; transition: transform 0.3s ease; }
+        .promo-card img:hover { transform: scale(1.03); }
+        footer { background-color: #1a1a1a; color: white; text-align: center; padding: 20px; margin-top: 40px; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>NUTRIFARM</h1>
+        <div class="ticker-container">
+            <div class="ticker-text">Detail Lengkap Spesifikasi Sapi Unggulan Kami! Dapatkan Garansi Bebas PMK & Gratis Pengiriman Wilayah Tertentu!</div>
+        </div>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html">Katalog Produk</a></li>
+            <li><a href="detail-limosin.html" class="active">Detail Produk</a></li>
+            <li><a href="transaksi.html">Transaksi / Reservasi</a></li>
+            <li><a href="kontak.html">Kontak Kami</a></li>
+            <li><a href="tentang.html">Tentang Perusahaan</a></li>
+        </ul>
+    </nav>
+    <div class="container">
+        <aside class="card sidebar-left">
+            <h3>Kategori Bibit</h3>
+            <ul class="category-list">
+                <li><a href="detail-limosin.html">Sapi Limosin</a></li>
+                <li><a href="detail-simmental.html">Sapi Simmental</a></li>
+                <li><a href="detail-brahman.html">Sapi Brahman</a></li>
+                <li><a href="detail-bali.html">Sapi Bali</a></li>
+                <li><a href="detail-po.html">Sapi PO (Peranakan Ongole)</a></li>
+                <li><a href="detail-madura.html">Sapi Madura</a></li>
+                <li><a href="detail-pedet-limosin.html">Sapi Anakan Limosin</a></li>
+                <li><a href="detail-pedet-simmental.html">Sapi Anakan Simental</a></li>
+                <li><a href="detail-wagyu.html">Sapi Wagyu Lokal</a></li>
+            </ul>
+        </aside>
+        <main class="card">
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="sapi8.jpg" alt="Gambar Pedet Simmental" onerror="this.src='https://via.placeholder.com/300x300?text=Gambar+Pedet+Simmental'">
+                </div>
+                <div class="product-info">
+                    <h2>Anakan (Pedet) Simmental Jantan Super</h2>
+                    <div class="price-tag" id="priceDisplay">Rp 13.000.000</div>
+                    <p><b>Deskripsi:</b><br>Anakan Simmental murni usia 7 bulan. Kaki-kaki kokoh, kepala simetris putih bersih korong, sehat lincah, serta sudah mendapatkan vaksin lengkap.</p>
+                    <ul class="spec-list">
+                        <li><span class="label">Usia:</span> <span>7 Bulan</span></li>
+                        <li><span class="label">Jenis:</span> <span>Simmental Pure</span></li>
+                        <li><span class="label">Kondisi:</span> <span>Lahap Konsentrat & Hijauan</span></li>
+                    </ul>
+                    <form action="transaksi.html" class="order-form" id="orderForm">
+                        <div class="form-group">
+                            <label for="jumlah">Jumlah Sapi (Ekor):</label>
+                            <input type="number" id="jumlah" name="jumlah" min="1" value="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Opsi Layanan:</label>
+                            <div class="radio-group">
+                                <label class="radio-option"><input type="radio" name="layanan" value="hidup" checked> Kirim Hidup (Asuransi Perjalanan)</label>
+                            </div>
+                        </div>
+                        <div class="total-price-box">Total Estimasi: <span id="totalDisplay">Rp 13.000.000</span></div>
+                        <button type="submit" class="btn-submit">Lanjut ke Pembayaran</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+        <aside class="card sidebar-right promo-card">
+            <h3>Promo Bulan Ini!</h3>
+            <a href="kontak.html"><img src="promo.jpg" alt="Promo" onerror="this.src='https://via.placeholder.com/200x300?text=Promo+Spesial'"></a>
+        </aside>
+    </div>
+    <footer><p>&copy; 2026 Nutrifarm - Ujian Akhir Semester KATI</p></footer>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const basePrice = 13000000;
+            const inputJumlah = document.getElementById("jumlah");
+            const totalDisplay = document.getElementById("totalDisplay");
+            function formatRupiah(num) { return new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(num); }
+            if (inputJumlah && totalDisplay) {
+                inputJumlah.addEventListener("input", function () {
+                    let qty = parseInt(inputJumlah.value) || 1;
+                    if (qty < 1) qty = 1;
+                    totalDisplay.textContent = formatRupiah(basePrice * qty);
+                });
+            }
+            const currentPath = window.location.pathname.split("/").pop();
+            document.querySelectorAll(".category-list li a").forEach(link => {
+                if (currentPath === link.getAttribute("href")) link.classList.add("active");
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Pembayaran - Nutrifarm</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        :root { --primary-color: #2E8B57; --primary-dark: #1e5c39; --accent-color: #d9534f; --bg-light: #f4f7f4; --card-bg: #ffffff; --text-color: #333333; --border-color: #e0e0e0; }
+        body { background-color: var(--bg-light); color: var(--text-color); padding: 40px 20px; }
+        .invoice-card { max-width: 700px; margin: 0 auto; background: var(--card-bg); padding: 30px; border-radius: 12px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); border: 1px solid var(--border-color); }
+        .invoice-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid var(--primary-color); padding-bottom: 15px; margin-bottom: 20px; }
+        .invoice-header h1 { color: var(--primary-color); font-size: 1.8rem; letter-spacing: 1px; }
+        .inv-number { font-size: 0.9rem; font-weight: 600; color: var(--text-color); }
+        .section-title { font-size: 1rem; font-weight: 600; color: var(--primary-color); margin-top: 15px; margin-bottom: 8px; border-bottom: 1px solid var(--border-color); padding-bottom: 4px; }
+        .invoice-table { width: 100%; border-collapse: collapse; margin-bottom: 15px; }
+        .invoice-table td { padding: 8px 0; font-size: 0.92rem; }
+        .invoice-table td:first-child { font-weight: 600; width: 40%; color: #555; }
+        .dp-highlight { background-color: #fff8e1; padding: 12px; border-radius: 6px; border-left: 4px solid #ffc107; margin: 15px 0; }
+        .dp-highlight p { font-size: 0.9rem; margin-bottom: 4px; }
+        .total-row { border-top: 2px dashed var(--border-color); font-size: 1.15rem; color: var(--accent-color); font-weight: bold; }
+        .btn-box { display: flex; gap: 10px; margin-top: 25px; }
+        .btn { flex: 1; padding: 12px; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; text-align: center; text-decoration: none; font-size: 0.95rem; }
+        .btn-print { background-color: var(--primary-color); color: white; }
+        .btn-back { background-color: #6c757d; color: white; }
+        @media print { .btn-box { display: none; } body { padding: 0; background: white; } .invoice-card { box-shadow: none; border: none; } }
+    </style>
+</head>
+<body>
+
+    <div class="invoice-card">
+        <div class="invoice-header">
+            <div>
+                <h1>NUTRIFARM</h1>
+                <p style="font-size: 0.85rem; color: #666;">Peternakan & Penyedia Sapi Unggulan</p>
+            </div>
+            <div style="text-align: right;">
+                <p class="inv-number" id="invNo">INV-000000</p>
+                <p style="font-size: 0.8rem; color: #888;" id="invDate"></p>
+            </div>
+        </div>
+
+        <div class="section-title">Data Pemesan</div>
+        <table class="invoice-table">
+            <tr><td>Nama Lengkap</td><td id="invNama">: -</td></tr>
+            <tr><td>Nomor WhatsApp / HP</td><td id="invNoHp">: -</td></tr>
+            <tr><td>Alamat Pengiriman</td><td id="invAlamat">: -</td></tr>
+            <tr><td>Tanggal Pengiriman</td><td id="invTglKirim">: -</td></tr>
+        </table>
+
+        <div class="section-title">Rincian Pesanan</div>
+        <table class="invoice-table">
+            <tr><td>Jenis Sapi</td><td id="invProduk">: -</td></tr>
+            <tr><td>Harga Satuan</td><td id="invHargaSatuan">: -</td></tr>
+            <tr><td>Jumlah Pesanan</td><td id="invQty">: -</td></tr>
+            <tr><td>Layanan Kesehatan</td><td id="invSKKH">: -</td></tr>
+            <tr><td>Metode Pembayaran</td><td id="invMetode">: -</td></tr>
+            <tr class="total-row">
+                <td>Total Harga Sapi</td>
+                <td id="invTotal">: Rp 0</td>
+            </tr>
+        </table>
+
+        <!-- Rincian Pembayaran Khusus DP 30% -->
+        <div id="dpBox" class="dp-highlight" style="display: none;">
+            <p style="font-weight: bold; color: #b78103; margin-bottom: 8px;">Rincian Pembayaran DP 30%:</p>
+            <table class="invoice-table" style="margin-bottom: 0;">
+                <tr>
+                    <td style="color: #b78103;">Wajib Dibayar Sekarang (DP 30%)</td>
+                    <td id="invDP30" style="font-weight: bold; color: #d9534f;">: Rp 0</td>
+                </tr>
+                <tr>
+                    <td style="color: #555;">Sisa Pelunasan Saat Sapi Tiba</td>
+                    <td id="invSisaPelunasan" style="font-weight: bold;">: Rp 0</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="btn-box">
+            <button class="btn btn-print" onclick="window.print()">Cetak / Simpan PDF</button>
+            <a href="transaksi.html" class="btn btn-back">Kembali ke Transaksi</a>
+        </div>
+    </div>
+
+    <script>
+        function formatRupiah(num) {
+            return new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(num);
+        }
+
+        // Mengambil data query string dari URL
+        const params = new URLSearchParams(window.location.search);
+
+        if (params.has('nama')) {
+            const nama = params.get('nama');
+            const nohp = params.get('nohp');
+            const alamat = params.get('alamat');
+            const produk = params.get('produk_name');
+            const harga = parseInt(params.get('harga')) || 0;
+            const qty = parseInt(params.get('qty')) || 1;
+            const tglKirim = params.get('tgl_kirim');
+            const skkhVal = params.get('periksa');
+            const metodeVal = params.get('pembayaran');
+
+            const total = harga * qty;
+            const today = new Date().toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' });
+
+            // Tampilkan Data
+            document.getElementById('invNo').innerText = "INV/NF/" + Math.floor(100000 + Math.random() * 900000);
+            document.getElementById('invDate').innerText = "Tanggal: " + today;
+            document.getElementById('invNama').innerText = ": " + nama;
+            document.getElementById('invNoHp').innerText = ": " + nohp;
+            document.getElementById('invAlamat').innerText = ": " + alamat;
+            document.getElementById('invTglKirim').innerText = ": " + tglKirim;
+            document.getElementById('invProduk').innerText = ": " + produk;
+            document.getElementById('invHargaSatuan').innerText = ": " + formatRupiah(harga);
+            document.getElementById('invQty').innerText = ": " + qty + " Ekor";
+            document.getElementById('invSKKH').innerText = ": " + (skkhVal === 'sehat' ? "Termasuk SKKH PMK" : "Tanpa SKKH");
+
+            let metodeText = "Transfer Bank";
+            if (metodeVal === 'qris') metodeText = "QRIS (Digital Payment)";
+            if (metodeVal === 'cod') metodeText = "Cash on Delivery (COD)";
+            if (metodeVal === 'dp') metodeText = "DP 30% (Uang Muka)";
+
+            document.getElementById('invMetode').innerText = ": " + metodeText;
+            document.getElementById('invTotal').innerText = ": " + formatRupiah(total);
+
+            // Perhitungan Khusus DP 30%
+            if (metodeVal === 'dp') {
+                const nominalDP = total * 0.3;
+                const sisaPelunasan = total - nominalDP;
+
+                document.getElementById('dpBox').style.display = 'block';
+                document.getElementById('invDP30').innerText = ": " + formatRupiah(nominalDP);
+                document.getElementById('invSisaPelunasan').innerText = ": " + formatRupiah(sisaPelunasan);
+            }
+        }
+    </script>
+
+</body>
+</html>

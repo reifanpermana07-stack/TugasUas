@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Juragan Sapi Mantap - Katalog Produk</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        :root { --primary-color: #2E8B57; --primary-dark: #1e5c39; --accent-color: #d9534f; --bg-light: #f4f7f4; --card-bg: #ffffff; --text-color: #333333; --text-muted: #666666; --border-color: #e0e0e0; --shadow: 0 8px 20px rgba(0,0,0,0.06); }
+        body { background-color: var(--bg-light); color: var(--text-color); line-height: 1.6; }
+        a { text-decoration: none; color: inherit; }
+        header { background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)), url('gambarsapi.jpg'); background-size: cover; background-position: center; color: white; text-align: center; padding: 50px 20px 20px; }
+        header h1 { font-size: 2.8rem; letter-spacing: 2px; margin-bottom: 15px; font-weight: 700; text-transform: uppercase; }
+        .ticker-container { background-color: rgba(0,0,0,0.85); overflow: hidden; white-space: nowrap; padding: 8px 0; border-radius: 4px; margin-top: 20px; }
+        .ticker-text { display: inline-block; padding-left: 100%; animation: marquee 15s linear infinite; color: #ffeb3b; font-weight: 500; font-size: 0.95rem; }
+        @keyframes marquee { 0% { transform: translate(0, 0); } 100% { transform: translate(-100%, 0); } }
+        nav { background-color: var(--primary-color); box-shadow: 0 4px 6px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; }
+        nav ul { display: flex; justify-content: center; list-style: none; flex-wrap: wrap; }
+        nav ul li a { display: block; padding: 15px 20px; color: white; font-weight: 500; transition: background 0.3s ease; }
+        nav ul li a:hover, nav ul li a.active { background-color: var(--primary-dark); }
+        .container { max-width: 1200px; margin: 30px auto; padding: 0 20px; display: grid; grid-template-columns: 240px 1fr 220px; gap: 25px; }
+        @media (max-width: 992px) { .container { grid-template-columns: 1fr; } }
+        .card { background-color: var(--card-bg); border-radius: 12px; padding: 20px; box-shadow: var(--shadow); border: 1px solid var(--border-color); }
+        .sidebar-left h3, .sidebar-right h3 { color: var(--primary-color); margin-bottom: 15px; padding-bottom: 8px; border-bottom: 2px solid var(--primary-color); font-size: 1.1rem; }
+        .category-list { list-style: none; }
+        .category-list li { border-bottom: 1px dashed var(--border-color); }
+        .category-list li a { display: block; padding: 10px 12px; color: var(--text-color); border-radius: 6px; font-size: 0.92rem; transition: all 0.2s ease; }
+        .category-list li a:hover { background-color: #eaf5ee; color: var(--primary-color); padding-left: 18px; }
+        .catalog-title { color: var(--primary-color); text-align: center; margin-bottom: 20px; font-size: 1.6rem; border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+        .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 20px; }
+        .product-item { background: #fff; border: 1px solid var(--border-color); border-radius: 10px; padding: 15px; text-align: center; transition: transform 0.3s ease, box-shadow 0.3s ease; display: flex; flex-direction: column; justify-content: space-between; }
+        .product-item:hover { transform: translateY(-5px); box-shadow: 0 8px 15px rgba(0,0,0,0.1); }
+        .product-item img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; margin-bottom: 12px; }
+        .product-item h4 { font-size: 1rem; margin-bottom: 6px; color: var(--text-color); }
+        .product-item .price { color: var(--accent-color); font-weight: 700; font-size: 1.1rem; margin-bottom: 12px; }
+        .btn-buy { background-color: var(--primary-color); color: white; border: none; padding: 8px 16px; border-radius: 6px; font-weight: 600; cursor: pointer; transition: background 0.3s ease; width: 100%; }
+        .btn-buy:hover { background-color: var(--primary-dark); }
+        .promo-card { text-align: center; }
+        .promo-card img { width: 100%; max-height: 280px; object-fit: cover; border-radius: 8px; margin-top: 10px; transition: transform 0.3s ease; }
+        .promo-card img:hover { transform: scale(1.03); }
+        footer { background-color: #1a1a1a; color: white; text-align: center; padding: 20px; margin-top: 40px; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>NUTRIFARM</h1>
+        <div class="ticker-container">
+            <div class="ticker-text">Detail Lengkap Spesifikasi Sapi Unggulan Kami! Dapatkan Garansi Bebas PMK & Gratis Pengiriman Wilayah Tertentu!</div>
+        </div>
+    </header>
+    <nav>
+        <ul>
+            <li><a href="index.html" class="active">Katalog Produk</a></li>
+            <li><a href="detail-limosin.html">Detail Produk</a></li>
+            <li><a href="transaksi.html">Transaksi / Reservasi</a></li>
+            <li><a href="kontak.html">Kontak Kami</a></li>
+            <li><a href="tentang.html">Tentang Perusahaan</a></li>
+        </ul>
+    </nav>
+    <div class="container">
+        <aside class="card sidebar-left">
+            <h3>Kategori Sapi</h3>
+            <ul class="category-list">
+                <li><a href="detail-limosin.html">Sapi Limosin</a></li>
+                <li><a href="detail-simmental.html">Sapi Simmental</a></li>
+                <li><a href="detail-brahman.html">Sapi Brahman</a></li>
+                <li><a href="detail-bali.html">Sapi Bali</a></li>
+                <li><a href="detail-po.html">Sapi PO (Peranakan Ongole)</a></li>
+                <li><a href="detail-madura.html">Sapi Madura</a></li>
+                <li><a href="detail-pedet-limosin.html">Sapi Anakan Limosin</a></li>
+                <li><a href="detail-pedet-simmental.html">Sapi Anakan Simental</a></li>
+                <li><a href="detail-wagyu.html">Sapi Wagyu Lokal</a></li>
+            </ul>
+        </aside>
+        <main class="card">
+            <h2 class="catalog-title">Katalog Sapi Kami</h2>
+            <div class="catalog-grid">
+                <div class="product-item">
+                    <img src="sapi1.jpg" alt="Sapi Limosin" onerror="this.src='https://via.placeholder.com/150'">
+                    <h4>Sapi Limosin 500kg</h4>
+                    <div class="price">Rp 25.000.000</div>
+                    <form action="detail-limosin.html"><button type="submit" class="btn-buy">Beli Sekarang</button></form>
+                </div>
+                <div class="product-item">
+                    <img src="sapi2.jpg" alt="Sapi Simmental" onerror="this.src='https://via.placeholder.com/150'">
+                    <h4>Sapi Simmental 600kg</h4>
+                    <div class="price">Rp 30.000.000</div>
+                    <form action="detail-simmental.html"><button type="submit" class="btn-buy">Beli Sekarang</button></form>
+                </div>
+                <div class="product-item">
+                    <img src="sapi3.jpg" alt="Sapi Brahman" onerror="this.src='https://via.placeholder.com/150'">
+                    <h4>Sapi Brahman 450kg</h4>
+                    <div class="price">Rp 22.000.000</div>
+                    <form action="detail-brahman.html"><button type="submit" class="btn-buy">Beli Sekarang</button></form>
+                </div>
+                <div class="product-item">
+                    <img src="sapi4.jpg" alt="Sapi Bali" onerror="this.src='https://via.placeholder.com/150'">
+                    <h4>Sapi Bali 300kg</h4>
+                    <div class="price">Rp 16.000.000</div>
+                    <form action="detail-bali.html"><button type="submit" class="btn-buy">Beli Sekarang</button></form>
+                </div>
+                <div class="product-item">
+                    <img src="sapi5.jpg" alt="Sapi PO" onerror="this.src='https://via.placeholder.com/150'">
+                    <h4>Sapi PO 400kg</h4>
+                    <div class="price">Rp 19.500.000</div>
+                    <form action="detail-po.html"><button type="submit" class="btn-buy">Beli Sekarang</button></form>
+                </div>
+                <div class="product-item">
+                    <img src="sapi6.jpg" alt="Sapi Madura" onerror="this.src='https://via.placeholder.com/150'">
+                    <h4>Sapi Madura 350kg</h4>
+                    <div class="price">Rp 18.000.000</div>
+                    <form action="detail-madura.html"><button type="submit" class="btn-buy">Beli Sekarang</button></form>
+                </div>
+                <div class="product-item">
+                    <img src="sapi7.jpg" alt="Pedet Limosin" onerror="this.src='https://via.placeholder.com/150'">
+                    <h4>Anakan (Pedet) Limosin</h4>
+                    <div class="price">Rp 12.000.000</div>
+                    <form action="detail-pedet-limosin.html"><button type="submit" class="btn-buy">Beli Sekarang</button></form>
+                </div>
+                <div class="product-item">
+                    <img src="sapi8.jpg" alt="Pedet Simmental" onerror="this.src='https://via.placeholder.com/150'">
+                    <h4>Anakan (Pedet) Simmental</h4>
+                    <div class="price">Rp 13.000.000</div>
+                    <form action="detail-pedet-simmental.html"><button type="submit" class="btn-buy">Beli Sekarang</button></form>
+                </div>
+                <div class="product-item">
+                    <img src="sapi9.jpg" alt="Sapi Wagyu" onerror="this.src='https://via.placeholder.com/150'">
+                    <h4>Sapi Wagyu Lokal 700kg</h4>
+                    <div class="price">Rp 45.000.000</div>
+                    <form action="detail-wagyu.html"><button type="submit" class="btn-buy">Beli Sekarang</button></form>
+                </div>
+            </div>
+        </main>
+        <aside class="card sidebar-right promo-card">
+            <h3>Promo Bulan Ini!</h3>
+            <a href="kontak.html"><img src="promo.jpg" alt="Promo" onerror="this.src='https://via.placeholder.com/200x300?text=Promo+Spesial'"></a>
+        </aside>
+    </div>
+    <footer><p>&copy; 2026 Nutrifarm - Ujian Akhir Semester KATI</p></footer>
+</body>
+</html>
